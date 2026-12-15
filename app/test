@@ -1,0 +1,343 @@
+import React, { useState } from 'react';
+import { TouchableOpacity, ScrollView } from 'react-native';
+import styled from 'styled-components/native';
+import { Ionicons } from '@expo/vector-icons';
+
+import Text from '../../../../components/Text/Text';
+import { PADDING } from '../../../../constants/constants';
+import { BORDER_RADIUS } from '../../../../constants/constants';
+import { useThemedColors } from '../../../../hooks/useThemedColors';
+
+// Mock data - hair colors
+const HAIR_COLORS = [
+    { label: 'Vaalea', color: '#F0E68C' },
+    { label: 'Ruskea', color: '#8D6E63' },
+    { label: 'Musta', color: '#212121' },
+    { label: 'Punainen', color: '#B71C1C' },
+    { label: 'Harmaa', color: '#B0BEC5' },
+    { label: 'Värikäs', color: '#E91E63' },
+    { label: 'Kalju', color: '#FFE0B2' },
+];
+
+// Mock data - sizes
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+// Mock data - body types
+const BODY_TYPES = ['Siro', 'Sporttinen', 'Normaali', 'Kurvikas', 'Lihaksikas', 'Pehmeä'];
+
+const AboutYourselfScreen: React.FC = () => {
+    const colors = useThemedColors();
+
+    // Mock state - using local state for now
+    const [height, setHeight] = useState(170);
+    const [size, setSize] = useState('M');
+    const [bodyType, setBodyType] = useState('Sopusuhtainen');
+    const [hair, setHair] = useState('Ruskea');
+    const [tattoos, setTattoos] = useState(false);
+    const [piercings, setPiercings] = useState(false);
+
+    const handleHeightChange = (delta: number) => {
+        const newHeight = Math.max(100, Math.min(250, height + delta));
+        setHeight(newHeight);
+    };
+
+    const heightPercentage = ((height - 100) / (250 - 100)) * 100;
+
+    return (
+        <Container>
+            <HeaderContainer>
+                <Text
+                    size="lg"
+                    font="quicksandBold"
+                    color="text"
+                    align="center"
+                >
+                    ✨ Peilikuva
+                </Text>
+            </HeaderContainer>
+
+            <ContentContainer>
+                {/* Height Slider */}
+                <SectionContainer>
+                    <Text
+                        size="sm"
+                        font="bold"
+                        color="text"
+                        style={{ marginBottom: PADDING.md, textTransform: 'uppercase' }}
+                    >
+                        Pituus: {height} cm
+                    </Text>
+                    <HeightSliderContainer>
+                        <HeightButton onPress={() => handleHeightChange(-1)} colors={colors}>
+                            <Ionicons name="remove" size={20} color={colors.text} />
+                        </HeightButton>
+                        <SliderTrack colors={colors}>
+                            <SliderFill colors={colors} width={heightPercentage} />
+                        </SliderTrack>
+                        <HeightButton onPress={() => handleHeightChange(1)} colors={colors}>
+                            <Ionicons name="add" size={20} color={colors.text} />
+                        </HeightButton>
+                    </HeightSliderContainer>
+                </SectionContainer>
+
+                {/* Size & Body Type */}
+                <SectionContainer>
+                    <Text
+                        size="sm"
+                        font="bold"
+                        color="text"
+                        style={{ marginBottom: PADDING.md, textTransform: 'uppercase' }}
+                    >
+                        Koko & Fiilis
+                    </Text>
+                    <SizeContainer>
+                        {SIZES.map((s) => (
+                            <SizeButton
+                                key={s}
+                                onPress={() => setSize(s)}
+                                isSelected={size === s}
+                                colors={colors}
+                            >
+                                <Text
+                                    size="sm"
+                                    font="bold"
+                                    color={size === s ? 'black' : 'text'}
+                                >
+                                    {s}
+                                </Text>
+                            </SizeButton>
+                        ))}
+                    </SizeContainer>
+                    <BodyTypeScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        contentContainerStyle={{ paddingVertical: PADDING.md }}
+                    >
+                        {BODY_TYPES.map((b) => {
+                            const isSelected = bodyType === b;
+                            return (
+                                <BodyTypePill
+                                    key={b}
+                                    onPress={() => setBodyType(b)}
+                                    isSelected={isSelected}
+                                    colors={colors}
+                                >
+                                    <Text
+                                        size="sm"
+                                        font="bold"
+                                        color={isSelected ? 'black' : 'text'}
+                                    >
+                                        {b}
+                                    </Text>
+                                </BodyTypePill>
+                            );
+                        })}
+                    </BodyTypeScrollView>
+                </SectionContainer>
+
+                {/* Hair Color */}
+                <SectionContainer>
+                    <Text
+                        size="sm"
+                        font="bold"
+                        color="text"
+                        style={{ marginBottom: PADDING.md, textTransform: 'uppercase' }}
+                    >
+                        Hiusten väri
+                    </Text>
+                    <HairColorContainer>
+                        {HAIR_COLORS.map((h) => {
+                            const isSelected = hair === h.label;
+                            return (
+                                <HairColorOption
+                                    key={h.label}
+                                    onPress={() => setHair(h.label)}
+                                >
+                                    <HairColorDot
+                                        color={h.color}
+                                        isSelected={isSelected}
+                                        colors={colors}
+                                    />
+                                    <Text size="xs" color="text-secondary" style={{ marginTop: 4 }}>
+                                        {h.label}
+                                    </Text>
+                                </HairColorOption>
+                            );
+                        })}
+                    </HairColorContainer>
+                </SectionContainer>
+
+                {/* Tattoos & Piercings Toggles */}
+                <SectionContainer>
+                    <ToggleRow colors={colors}>
+                        <Text size="md" color="text">
+                            Onko tatuointeja?
+                        </Text>
+                        <ToggleButton
+                            onPress={() => setTattoos(!tattoos)}
+                            isActive={tattoos}
+                            colors={colors}
+                        >
+                            <ToggleKnob isActive={tattoos} colors={colors} />
+                        </ToggleButton>
+                    </ToggleRow>
+                    <ToggleRow colors={colors}>
+                        <Text size="md" color="text">
+                            Onko lävistyksiä?
+                        </Text>
+                        <ToggleButton
+                            onPress={() => setPiercings(!piercings)}
+                            isActive={piercings}
+                            colors={colors}
+                        >
+                            <ToggleKnob isActive={piercings} colors={colors} />
+                        </ToggleButton>
+                    </ToggleRow>
+                </SectionContainer>
+            </ContentContainer>
+        </Container>
+    );
+};
+
+export default AboutYourselfScreen;
+
+const Container = styled.View`
+    flex: 1;
+    padding-top: ${PADDING.lg}px;
+    min-height: 400px;
+`;
+
+const HeaderContainer = styled.View`
+    gap: ${PADDING.md}px;
+    margin-bottom: ${PADDING.xl}px;
+`;
+
+const ContentContainer = styled.View`
+    gap: ${PADDING.lg}px;
+    padding-bottom: ${PADDING.xl}px;
+`;
+
+const SectionContainer = styled.View`
+    gap: ${PADDING.md}px;
+    margin-bottom: ${PADDING.lg}px;
+`;
+
+// Height Slider
+const HeightSliderContainer = styled.View`
+    flex-direction: row;
+    align-items: center;
+    gap: ${PADDING.md}px;
+`;
+
+const HeightButton = styled.TouchableOpacity<{ colors: any }>`
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: ${({ colors }) => colors['background-secondary']};
+    justify-content: center;
+    align-items: center;
+    border-width: 1px;
+    border-color: ${({ colors }) => colors.border};
+`;
+
+const SliderTrack = styled.View<{ colors: any }>`
+    flex: 1;
+    height: 4px;
+    background-color: ${({ colors }) => colors['background-tertiary']};
+    border-radius: 2px;
+    overflow: hidden;
+`;
+
+const SliderFill = styled.View<{ colors: any; width: number }>`
+    height: 100%;
+    width: ${({ width }) => width}%;
+    background-color: ${({ colors }) => colors['swoony-green']};
+    border-radius: 2px;
+`;
+
+// Size Selection
+const SizeContainer = styled.View`
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: ${PADDING.md}px;
+`;
+
+const SizeButton = styled.TouchableOpacity<{ isSelected: boolean; colors: any }>`
+    width: 45px;
+    height: 45px;
+    border-radius: 25px;
+    background-color: ${({ isSelected, colors }) =>
+        isSelected ? colors['swoony-green'] : colors['background-secondary']};
+    justify-content: center;
+    align-items: center;
+    border-width: 1px;
+    border-color: ${({ isSelected, colors }) =>
+        isSelected ? colors['swoony-green'] : colors.border};
+`;
+
+// Body Type
+const BodyTypeScrollView = styled.ScrollView`
+    margin-top: ${PADDING.sm}px;
+`;
+
+const BodyTypePill = styled.TouchableOpacity<{ isSelected: boolean; colors: any }>`
+    padding: ${PADDING.md}px ${PADDING.lg}px;
+    border-radius: ${BORDER_RADIUS * 2}px;
+    margin-right: ${PADDING.md}px;
+    background-color: ${({ isSelected, colors }) =>
+        isSelected ? colors['swoony-green'] : colors['background-secondary']};
+    border-width: 1px;
+    border-color: ${({ isSelected, colors }) =>
+        isSelected ? colors['swoony-green'] : colors.border};
+`;
+
+// Hair Color
+const HairColorContainer = styled.View`
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: ${PADDING.lg}px;
+    align-items: flex-start;
+`;
+
+const HairColorOption = styled.TouchableOpacity`
+    align-items: center;
+    min-width: 50px;
+`;
+
+const HairColorDot = styled.View<{ color: string; isSelected: boolean; colors: any }>`
+    width: ${({ isSelected }) => (isSelected ? 36 : 30)}px;
+    height: ${({ isSelected }) => (isSelected ? 36 : 30)}px;
+    border-radius: 18px;
+    background-color: ${({ color }) => color};
+    border-width: ${({ isSelected }) => (isSelected ? 3 : 1)}px;
+    border-color: ${({ isSelected, colors }) =>
+        isSelected ? colors['swoony-green'] : colors.border};
+`;
+
+// Toggles
+const ToggleRow = styled.View<{ colors: any }>`
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: ${PADDING.md}px;
+    background-color: ${({ colors }) => colors['background-secondary']};
+    border-radius: ${BORDER_RADIUS}px;
+`;
+
+const ToggleButton = styled.TouchableOpacity<{ isActive: boolean; colors: any }>`
+    width: 50px;
+    height: 28px;
+    border-radius: 14px;
+    background-color: ${({ isActive, colors }) =>
+        isActive ? colors['swoony-green'] : colors.border};
+    padding: 2px;
+    justify-content: center;
+`;
+
+const ToggleKnob = styled.View<{ isActive: boolean; colors: any }>`
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: ${({ colors }) => colors.white};
+    align-self: ${({ isActive }) => (isActive ? 'flex-end' : 'flex-start')};
+`;

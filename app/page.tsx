@@ -1,126 +1,220 @@
+import Image from "next/image";
+
+// TODO: replace placeholders with real URLs
+const TV_URL = "#huomenta-suomi"; // Huomenta Suomi -klippi (MTV)
+const PIA_URL = "#pia-kauma"; // Pia Kauma -kampanjasivusto
+const SWOONY_URL = "https://swoony.io";
+const EMAIL = "oskar.lehtonen@oldigital.fi";
+
 export default function Home() {
   return (
     <>
-      <div className="glow-blob"></div>
+      <div className="grain" aria-hidden="true" />
 
-      <nav>
+      <nav className="nav">
         <a href="#" className="brand">
           OL<span>.</span>
         </a>
-        <a href="#contact" className="nav-cta">
-          Aloita projekti
-        </a>
+        <div className="nav-links">
+          <a href="#work">Työt</a>
+          <a href="#about">Minä</a>
+          <a href={`mailto:${EMAIL}`} className="nav-cta">
+            Aloita projekti
+          </a>
+        </div>
       </nav>
 
       <header className="hero">
-        <h1>
-          MODERNIT <br />
-          VERKKOSIVUT
-        </h1>
-        <p>
-          10+ vuoden kokemus verkkosivustojen suunnittelusta ja kehityksestä.
-        </p>
-        <div>
-          <a href="#work" className="btn-primary">
-            Katso työmme
-          </a>
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="dot" /> OL Digital — yhden hengen digitoimisto
+          </p>
+          <h1>
+            Verkkosivut,
+            <br />
+            jotka tekevät
+            <br />
+            <em>tulosta.</em>
+          </h1>
+          <p className="lead">
+            Suunnittelen ja koodaan verkkosivut, sovellukset ja kampanjasivut
+            alusta loppuun. Ei välikäsiä, ei projektipäälliköitä — suora linja
+            tekijään.
+          </p>
+          <div className="hero-actions">
+            <a href={`mailto:${EMAIL}`} className="btn-primary">
+              Aloita projekti →
+            </a>
+            <a href="#work" className="btn-ghost">
+              Katso työt
+            </a>
+          </div>
+        </div>
+        <div className="hero-photo">
+          <Image
+            src="/oskar.jpg"
+            alt="Oskar Lehtonen, OL Digital"
+            width={1140}
+            height={1000}
+            priority
+          />
         </div>
       </header>
 
-      <div className="marquee-container">
-        <div className="marquee-content">
-          <span>UI suunnittelu</span>
-          <span>Web kehitys</span>
-          <span>Mobiilikehitys</span>
-          <span>Strategia</span>
-          <span>Verkkokaupat</span>
-          <span>Brändi identiteetti</span>
-          <span>Landing sivustot</span>
-        </div>
-      </div>
+      <a href={TV_URL} className="press" target="_blank" rel="noopener noreferrer">
+        <span className="press-live">● TV</span>
+        <span className="press-label">Nähty:</span>
+        <span className="press-name">MTV3 Huomenta Suomi</span>
+        <span className="press-desc">— Swoonysta suorassa lähetyksessä</span>
+        <span className="press-play">▶ Katso klippi</span>
+      </a>
 
-
-      <section className="section" id="services">
-        <div className="section-header">
-          <h2>Ryhdytäänkö hommiin?</h2>
+      <section className="stats">
+        <div className="stat">
+          <span className="stat-num">10+</span>
+          <span className="stat-label">vuotta web-kehitystä</span>
         </div>
-        <div className="grid">
-          <div className="card">
-            <span className="number">01</span>
-            <h3>Minimalistinen suunnittelu</h3>
-            <p>
-              Suunnittelemme tyylikkäitä ja minimalistisia verkkosivustoja, joita on miellyttävä käyttää laitteesta riippumatta.
-            </p>
-          </div>
-          <div className="card">
-            <span className="number">02</span>
-            <h3>Suorituskyky edellä</h3>
-            <p>
-              Vaikka sivusto olisi kuinka hieno, ei se auta, jos se ei lataudu nopeasti.
-            </p>
-          </div>
-          <div className="card">
-            <span className="number">03</span>
-            <h3>Modernit teknologiat</h3>
-            <p>
-              Hyödynnän työssäni modernia teknologiaa, jotta sivustosi toimii nopeasti ja tehokkaasti.
-            </p>
-          </div>
+        <div className="stat">
+          <span className="stat-num">8 000+</span>
+          <span className="stat-label">rekisteröitynyttä käyttäjää Swoonyssa</span>
+        </div>
+        <div className="stat">
+          <span className="stat-num">1</span>
+          <span className="stat-label">tekijä — sama ihminen ideasta julkaisuun</span>
         </div>
       </section>
 
       <section className="section" id="work">
         <div className="section-header">
-          <h2>Valitut projektit</h2>
-          <p style={{ color: "var(--text-muted)" }}>Muutamia projekteja</p>
+          <span className="kicker">Valitut työt</span>
+          <h2>Kaksi projektia. Mitattavat tulokset.</h2>
         </div>
-        <div className="work-grid">
-          <a href="https://swoony.io" className="project-card" target="_blank" rel="noopener noreferrer">
-            <div className="project-image-container">
-              <img src="https://images.unsplash.com/photo-1542338332-76971ae8c292?q=80&w=2070&auto=format&fit=crop" alt="A love heart in hands" className="project-image" />
+
+        <article className="case">
+          <div className="case-index">01</div>
+          <div className="case-body">
+            <div className="case-meta">
+              <span>AI-sovellus</span>
+              <span>Web + mobiili</span>
+              <span>2024–2026</span>
             </div>
-            <div className="project-details">
-              <div className="project-meta">
-                <span>VERKKOSIVUT</span>
-                <span>•</span>
-                <span>2025</span>
+            <h3>
+              <a href={SWOONY_URL} target="_blank" rel="noopener noreferrer">
+                Swoony <span className="arrow">↗</span>
+              </a>
+            </h3>
+            <p>
+              Tekoälypohjainen matchmaking-palvelu, joka haastaa swipe-sovellukset.
+              Rakensin tuotteen kokonaisuudessaan: mobiilisovellus, web-sovellus,
+              AI-matchmaking-putki ja tilausmalli.
+            </p>
+            <div className="case-highlights">
+              <div>
+                <strong>8 000+</strong>
+                <span>rekisteröitynyttä käyttäjää</span>
               </div>
-              <h3>Swoony <span className="project-arrow">↗</span></h3>
-              <p style={{ color: "var(--text-muted)" }}>Moderni sivusto matchmaking -sovellukselle</p>
-            </div>
-          </a>
-          <a href="https://leviltamokki.fi" className="project-card" target="_blank" rel="noopener noreferrer">
-            <div className="project-image-container">
-              <img src="https://images.unsplash.com/photo-1453306458620-5bbef13a5bca?q=80&w=2070&auto=format&fit=crop" alt="Snowy mountain landscape" className="project-image" />
-            </div>
-            <div className="project-details">
-              <div className="project-meta">
-                <span>VERKKOSIVUT / AJANVARAUS</span>
-                <span>•</span>
-                <span>2024</span>
+              <div>
+                <strong>AI</strong>
+                <span>automaattinen matchmaking</span>
               </div>
-              <h3>Leviltämökki.fi<span className="project-arrow">↗</span></h3>
-              <p style={{ color: "var(--text-muted)" }}>Moderni verkkosivusto mökkivuokrasta tekevälle yritykselle</p>
+              <div>
+                <strong>TV</strong>
+                <a href={TV_URL} target="_blank" rel="noopener noreferrer">
+                  Huomenta Suomi ▶
+                </a>
+              </div>
             </div>
-          </a>
+          </div>
+        </article>
+
+        <article className="case">
+          <div className="case-index">02</div>
+          <div className="case-body">
+            <div className="case-meta">
+              <span>Kampanjasivusto</span>
+              <span>WordPress</span>
+            </div>
+            <h3>
+              <a href={PIA_URL} target="_blank" rel="noopener noreferrer">
+                Pia Kauma <span className="arrow">↗</span>
+              </a>
+            </h3>
+            <p>
+              Kampanjasivusto WordPressillä. Selkeä viesti, nopea latautuminen ja
+              helppo ylläpito, jotta sisältöä on helppo päivittää kampanjan aikana.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((i) => (
+            <span key={i}>
+              Verkkosivut ✦ Mobiilisovellukset ✦ WordPress ✦ Next.js ✦ AI-integraatiot ✦
+              Kampanjasivut ✦{" "}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="section" id="services">
+        <div className="section-header">
+          <span className="kicker">Mitä teen</span>
+          <h2>Kolme asiaa, hyvin.</h2>
+        </div>
+        <div className="services">
+          <div className="service">
+            <span className="num">01</span>
+            <h3>Verkkosivut</h3>
+            <p>Nopeat, tyylikkäät sivut WordPressillä tai Next.js:llä — sinun tarpeen mukaan, ei toisinpäin.</p>
+          </div>
+          <div className="service">
+            <span className="num">02</span>
+            <h3>Sovellukset</h3>
+            <p>Web- ja mobiilisovellukset ideasta App Storeen. Swoony on todiste siitä, että se onnistuu.</p>
+          </div>
+          <div className="service">
+            <span className="num">03</span>
+            <h3>Kampanjat</h3>
+            <p>Kampanja- ja laskeutumissivut, jotka julkaistaan ajallaan ja muuttavat kävijät toiminnaksi.</p>
+          </div>
         </div>
       </section>
 
-
-      <footer id="contact">
-        <div className="footer-left">
-          <p style={{ color: "var(--text-muted)", marginBottom: "1rem" }}>
-            Valmis aloittamaan?
-          </p>
-          <h2>
-            Keskustellaan
-            <br />
-            Ota yhteyttä.
-          </h2>
-          <a href="mailto:oskar.lehtonen@oldigital.fi">oskar.lehtonen@oldigital.fi</a>
+      <section className="about" id="about">
+        <div className="about-photo">
+          <Image src="/oskar.jpg" alt="" width={1140} height={1000} />
         </div>
-        <div className="footer-right">
-          <p>&copy; 2025 OL Digital. All Rights Reserved.</p>
+        <div className="about-copy">
+          <span className="kicker">Kuka</span>
+          <h2>Moi, olen Oskar.</h2>
+          <p>
+            Olen tehnyt verkkosivuja ja sovelluksia yli kymmenen vuotta. OL Digital on
+            yhden hengen toimisto: kun otat yhteyttä, puhut suoraan sen ihmisen kanssa,
+            joka suunnittelee ja koodaa projektisi.
+          </p>
+          <p>
+            Rakensin Swoonyn nollasta yli 8 000 käyttäjän palveluksi — ja kävin
+            kertomassa siitä Huomenta Suomessa. Samaa tekemistä tuon jokaiseen
+            asiakasprojektiin.
+          </p>
+        </div>
+      </section>
+
+      <footer className="footer" id="contact">
+        <span className="kicker">Valmis aloittamaan?</span>
+        <h2>
+          Kerro projektistasi.
+          <br />
+          <em>Tehdään se yhdessä.</em>
+        </h2>
+        <a href={`mailto:${EMAIL}`} className="footer-mail">
+          {EMAIL} →
+        </a>
+        <div className="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} OL Digital</span>
+          <span>Helsinki, Suomi</span>
         </div>
       </footer>
     </>

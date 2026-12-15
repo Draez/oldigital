@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["300", "400"],
+  weight: ["300", "400", "500"],
 });
 
 const spaceGrotesk = Space_Grotesk({
@@ -15,8 +15,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "OL DIGITAL | Modernit verkkosivut 10+ vuoden kokemuksella",
-  description: "10+ vuoden kokemus verkkosivustojen suunnittelusta ja kehityksestä. Minimalistia ja oikeasti tyylikkäitä verkkosivustoja, jotka auttavat sinua lisäämään myyntiä.",
+  title: "OL Digital | Verkkosivut, jotka tekevät tulosta",
+  description: "Yhden hengen digitoimisto 10+ vuoden kokemuksella. Verkkosivut, sovellukset ja kampanjasivut — mm. Swoony (8 000+ käyttäjää, nähty Huomenta Suomessa).",
 };
 
 export default function RootLayout({
